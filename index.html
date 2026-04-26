@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SIGAP BK - AUM Online</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:#eef3fb;
+}
+
+/* HEADER */
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 25px;
+  background:white;
+  box-shadow:0 5px 20px rgba(0,0,0,0.05);
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.logo img{
+  width:45px;
+  height:45px;
+  border-radius:10px;
+}
+
+.logo h2{
+  color:#0f4c81;
+  font-size:20px;
+}
+
+/* HERO */
+.hero{
+  text-align:center;
+  padding:60px 20px;
+}
+
+.hero h1{
+  font-size:38px;
+  color:#0f4c81;
+}
+
+.hero p{
+  margin-top:10px;
+  color:#666;
+}
+
+/* GRID MENU */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+  max-width:900px;
+  margin:40px auto;
+  padding:0 20px;
+}
+
+.card{
+  background:white;
+  padding:25px;
+  border-radius:15px;
+  box-shadow:0 10px 20px rgba(0,0,0,0.05);
+  text-align:center;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+}
+
+.card h3{
+  color:#0f4c81;
+  margin-bottom:10px;
+}
+
+.card p{
+  font-size:13px;
+  color:#666;
+}
+
+/* BUTTON STYLE */
+.btn{
+  display:inline-block;
+  margin-top:12px;
+  padding:10px 15px;
+  border-radius:8px;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:600;
+}
+
+.login{
+  background:#0f4c81;
+  color:white;
+}
+
+.register{
+  border:1px solid #0f4c81;
+  color:#0f4c81;
+}
+
+/* FOOTER */
+footer{
+  margin-top:50px;
+  background:#0f4c81;
+  color:white;
+  text-align:center;
+  padding:25px;
+}
+
+footer a{
+  color:white;
+  margin:0 8px;
+  text-decoration:none;
+  font-size:13px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+
+  <div class="logo">
+    <img src="assets/logo.png" alt="logo">
+    <h2>SIGAP BK Indonesia</h2>
+  </div>
+  
+  <div id="jam" style="font-weight:600;color:#2f0be1;"></div>
+
+</div>
+
+<!-- HERO -->
+<div class="hero">
+
+  <h1>SIGAP BK Indonesia</h1>
+
+  <p>Sistem Bimbingan dan Konseling Sekolah Digital</p>
+
+</div>
+
+<!-- MENU GRID -->
+<div class="grid">
+
+  <!-- SISWA -->
+  <div class="card">
+    <h3>👨‍🎓 Siswa</h3>
+    <p>Masuk atau daftar sebagai siswa</p>
+
+    <a class="btn login" href="login/login-siswa.html">Login Siswa</a>
+    <br>
+    <a class="btn register" href="register/register-siswa.html">Daftar Siswa</a>
+
+  </div>
+
+  <!-- KONSELOR -->
+  <div class="card">
+    <h3>👨‍🏫 Konselor</h3>
+    <p>Masuk atau daftar sebagai konselor</p>
+
+    <a class="btn login" href="login/login-konselor.html">Login Konselor</a>
+    <br>
+    <a class="btn register" href="register/register-konselor.html">Daftar Konselor</a>
+
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+
+  <p>SIGAP BK © 2026 - Konseling</p>
+
+  <div>
+    <a href="#">Instagram</a>
+    <a href="#">Facebook</a>
+    <a href="#">YouTube</a>
+    <a href="#">TikTok</a>
+  </div>
+
+</footer>
+
+<script>
+function updateJam() {
+  let now = new Date();
+
+  let jam = now.getHours().toString().padStart(2, '0');
+  let menit = now.getMinutes().toString().padStart(2, '0');
+  let detik = now.getSeconds().toString().padStart(2, '0');
+
+  document.getElementById("jam").innerText =
+    `${jam}:${menit}:${detik}`;
+}
+
+setInterval(updateJam, 1000);
+updateJam();
+</script>
+
+</body>
+</html>

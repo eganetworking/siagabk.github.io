@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar Konselor - SIGAP BK</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background:#eef3fb;
+      display:flex;
+      justify-content:center;
+      padding:30px;
+    }
+
+    .card{
+      width:600px;
+      background:white;
+      padding:30px;
+      border-radius:18px;
+      box-shadow:0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    h2{
+      color:#0f4c81;
+      margin-bottom:5px;
+    }
+
+    p{
+      font-size:13px;
+      color:#666;
+      margin-bottom:20px;
+    }
+
+    label{
+      font-size:13px;
+      font-weight:500;
+      display:block;
+      margin-top:10px;
+    }
+
+    input{
+      width:100%;
+      padding:12px;
+      margin-top:6px;
+      border-radius:10px;
+      border:1px solid #d5dff0;
+      background:#f8fbff;
+      outline:none;
+    }
+
+    input:focus{
+      border-color:#0f4c81;
+    }
+
+    button{
+      width:100%;
+      padding:14px;
+      margin-top:20px;
+      border:none;
+      border-radius:10px;
+      background:#0f4c81;
+      color:white;
+      font-weight:600;
+      cursor:pointer;
+    }
+
+    .login-link{
+      text-align:center;
+      margin-top:15px;
+      font-size:13px;
+      color:#666;
+    }
+
+    .login-link a{
+      color:#0f4c81;
+      text-decoration:none;
+      font-weight:600;
+    }
+
+  </style>
+</head>
+<body>
+
+<div class="card">
+
+  <h2>Pendaftaran Guru / Konselor</h2>
+  <p>Lengkapi formulir dibawah ini. Pastikan semua data sudah diisi dengan benar.</p>
+
+  <label>Nama Lengkap</label>
+  <input type="text" id="nama" placeholder="Nama Lengkap">
+
+  <label>Sekolah</label>
+  <input type="text" id="sekolah" placeholder="Nama Sekolah">
+
+  <label>Alamat Sekolah</label>
+  <input type="text" id="alamat" placeholder="Alamat Sekolah">
+
+  <label>Kota/Kabupaten Sekolah</label>
+  <input type="text" id="kota" placeholder="Nama Kota/Kabupaten">
+
+  <label>Email</label>
+  <input type="email" id="email" placeholder="Alamat Email Aktif">
+
+  <label>Password</label>
+  <input type="password" id="password" placeholder="Password">
+
+  <label>Konfirmasi Password</label>
+  <input type="password" id="confirm" placeholder="Konfirmasi Password">
+
+  <button onclick="register()">DAFTAR</button>
+
+  <div class="login-link">
+    Sudah punya akun? <a href="../login/login-konselor.html">Login disini</a>
+  </div>
+
+</div>
+
+<script>
+
+function register(){
+
+  let nama = document.getElementById("nama").value;
+  let sekolah = document.getElementById("sekolah").value;
+  let alamat = document.getElementById("alamat").value;
+  let kota = document.getElementById("kota").value;
+  let email = document.getElementById("email").value;
+  let password = document.getElementById("password").value;
+  let confirm = document.getElementById("confirm").value;
+
+  if(password !== confirm){
+    alert("Password tidak cocok!");
+    return;
+  }
+
+  let users = JSON.parse(localStorage.getItem("users")) || [];
+
+  let exists = users.find(u => u.email === email);
+
+  if(exists){
+    alert("Email sudah terdaftar!");
+    return;
+  }
+
+  users.push({
+    nama,
+    sekolah,
+    alamat,
+    kota,
+    email,
+    password,
+    role:"konselor"
+  });
+
+  localStorage.setItem("users", JSON.stringify(users));
+
+  alert("Akun konselor berhasil dibuat");
+  window.location.href = "../login/login-konselor.html";
+
+}
+
+</script>
+
+</body>
+</html>
